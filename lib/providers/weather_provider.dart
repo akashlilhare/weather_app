@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../enums/weather_status.dart';
+import '../models/daily_forecast_model.dart';
 import '../models/forecast_model.dart';
 import '../models/weather_model.dart';
 import '../repositories/weather_repository.dart';
@@ -13,7 +14,7 @@ class WeatherProvider extends ChangeNotifier {
 
   WeatherStatus _status = WeatherStatus.initial;
   WeatherModel? _weather;
-  List<ForecastModel> _forecast = [];
+  List<DailyForecastModel> _forecast = [];
   String _errorMessage = '';
   bool _isFromCache = false;
   String _selectedCity = 'London';
@@ -24,7 +25,7 @@ class WeatherProvider extends ChangeNotifier {
 
   WeatherModel? get weather => _weather;
 
-  List<ForecastModel> get forecast => _forecast;
+  List<DailyForecastModel> get forecast => _forecast;
 
   String get errorMessage => _errorMessage;
 

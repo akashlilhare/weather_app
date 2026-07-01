@@ -2,19 +2,24 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/forecast_model.dart';
+import '../models/daily_forecast_model.dart';
 import '../models/weather_model.dart';
 
 class CacheService {
   static const String _weatherKey = 'cached_weather';
   static const String _forecastKey = 'cached_forecast';
 
+  /// Cache current weather
   Future<void> cacheWeather(WeatherModel weather) async {
     final prefs = await SharedPreferences.getInstance();
 
-    await prefs.setString(_weatherKey, jsonEncode(weather.toJson()));
+    await prefs.setString(
+      _weatherKey,
+      jsonEncode(weather.toJson()),
+    );
   }
 
+  /// Get cached current weather
   Future<WeatherModel?> getCachedWeather() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -22,29 +27,47 @@ class CacheService {
 
     if (json == null) return null;
 
-    return WeatherModel.fromCache(jsonDecode(json));
+    return WeatherModel.fromCache(
+      jsonDecode(json),
+    );
   }
 
-  Future<void> cacheForecast(List<ForecastModel> forecast) async {
+  /// Cache 5-day forecast
+  Future<void> cacheForecast(
+      List<DailyForecastModel> forecast,
+      ) async {
     final prefs = await SharedPreferences.getInstance();
 
-    final list = forecast.map((e) => e.toJson()).toList();
+    final data = forecast
+        .map((e) => e.toJson())
+        .toList();
 
-    await prefs.setString(_forecastKey, jsonEncode(list));
+    await prefs.setString(
+      _forecastKey,
+      jsonEncode(data),
+    );
   }
 
-  Future<List<ForecastModel>> getCachedForecast() async {
+  /// Get cached 5-day forecast
+  Future<List<DailyForecastModel>> getCachedForecast() async {
     final prefs = await SharedPreferences.getInstance();
 
     final json = prefs.getString(_forecastKey);
 
     if (json == null) return [];
 
-    final List data = jsonDecode(json);
+    final List<dynamic> data = jsonDecode(json);
 
-    return data.map((e) => ForecastModel.fromCache(e)).toList();
+    return data
+        .map(
+          (e) => DailyForecastModel.fromJson(
+        e as Map<String, dynamic>,
+      ),
+    )
+        .toList();
   }
 
+  /// Clear cached data
   Future<void> clearCache() async {
     final prefs = await SharedPreferences.getInstance();
 

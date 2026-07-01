@@ -1,9 +1,9 @@
-import 'forecast_model.dart';
+import 'daily_forecast_model.dart';
 import 'weather_model.dart';
 
 class WeatherResponse {
   final WeatherModel weather;
-  final List<ForecastModel> forecast;
+  final List<DailyForecastModel> forecast;
   final bool isFromCache;
 
   const WeatherResponse({

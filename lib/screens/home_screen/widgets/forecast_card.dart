@@ -1,11 +1,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:weather_app/models/daily_forecast_model.dart';
 
 import '../../../models/forecast_model.dart';
 
 class ForecastCard extends StatelessWidget {
-  final List<ForecastModel> forecast;
+  final List<DailyForecastModel> forecast;
 
   const ForecastCard({
     super.key,
@@ -39,12 +40,7 @@ class ForecastCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  DateFormat('EEE').format(item.dateTime),
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+
 
                 Image.network(
                   item.iconUrl,
@@ -53,20 +49,14 @@ class ForecastCard extends StatelessWidget {
                 ),
 
                 Text(
-                  '${item.temperature.round()}°C',
+                  '${item.maxTemp.round()}°C',
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
                   ),
                 ),
 
-                Text(
-                  DateFormat('hh a').format(item.dateTime),
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 12,
-                  ),
-                ),
+              
               ],
             ),
           );

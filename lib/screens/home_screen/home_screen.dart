@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_app/screens/home_screen/widgets/current_weather.dart';
 import 'package:weather_app/screens/home_screen/widgets/forecast_card.dart';
 import 'package:weather_app/screens/home_screen/widgets/loading_widget.dart';
+import 'package:weather_app/screens/home_screen/widgets/stat_card.dart';
 import 'package:weather_app/screens/home_screen/widgets/weather_header.dart';
+import 'package:weather_app/screens/home_screen/widgets/weather_stats.dart';
+import 'package:weather_app/screens/home_screen/widgets/weekly_forecast.dart';
 import 'package:weather_app/screens/search_screen/search_screen.dart';
 
 import '../../enums/weather_status.dart';
 import '../../providers/weather_provider.dart';
 import 'widgets/error_widget.dart';
-
-import 'widgets/weather_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -33,62 +35,58 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Weather'), centerTitle: true),
-      body: Consumer<WeatherProvider>(
-        builder: (context, provider, child) {
-          switch (provider.status) {
-            case WeatherStatus.initial:
-            case WeatherStatus.loading:
-              return const LoadingWidget();
+      body: SafeArea(
+        bottom: false,
+        child: Consumer<WeatherProvider>(
+          builder: (context, provider, child) {
+            switch (provider.status) {
+              case WeatherStatus.initial:
+              case WeatherStatus.loading:
+                return const LoadingWidget();
 
-            case WeatherStatus.error:
-              return AppErrorWidget(
-                message: provider.errorMessage,
-                onRetry: provider.retry,
-              );
+              case WeatherStatus.error:
+                return AppErrorWidget(
+                  message: provider.errorMessage,
+                  onRetry: provider.retry,
+                );
 
-            case WeatherStatus.success:
-              return RefreshIndicator(
-                onRefresh: provider.retry,
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    WeatherHeader(
-                      city: provider.weather?.cityName ?? '',
-                      country: provider.weather?.country ?? '',
-                      onSearch: () {
-                        Navigator.pushNamed(
-                          context,
-                          SearchScreen.routeName,
-                        );
-                      },
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    WeatherCard(
-                      weather: provider.weather!,
-                      isFromCache: provider.isFromCache,
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    const Text(
-                      'Forecast',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
+              case WeatherStatus.success:
+                return RefreshIndicator(
+                  onRefresh: provider.retry,
+                  child: ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      WeatherHeader(
+                        city: provider.weather?.cityName ?? '',
+                        country: provider.weather?.country ?? '',
+                        onSearch: () {
+                          Navigator.pushNamed(context, SearchScreen.routeName);
+                        },
                       ),
-                    ),
 
-                    const SizedBox(height: 12),
+                      const SizedBox(height: 20),
 
-                    ForecastCard(forecast: provider.forecast),
-                  ],
-                ),
-              );
-          }
-        },
+                      CurrentWeather(weather: provider.weather!),
+
+                      WeatherStats(weather: provider.weather!),
+                      const SizedBox(height: 20),
+
+                      const Text(
+                        'Forecast',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(height: 12),
+                      WeeklyForecast(forecasts: provider.forecast),
+                    ],
+                  ),
+                );
+            }
+          },
+        ),
       ),
     );
   }
