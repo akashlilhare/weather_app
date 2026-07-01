@@ -1,5 +1,6 @@
-import '../models/forcast_model.dart';
+import '../models/forecast_model.dart';
 import '../models/weather_model.dart';
+import '../models/weather_response.dart';
 import '../services/api_exception.dart';
 import '../services/api_services.dart';
 import '../services/cache_service.dart';
@@ -8,56 +9,34 @@ class WeatherRepository {
   final ApiService apiService;
   final CacheService cacheService;
 
-  WeatherRepository({
-    required this.apiService,
-    required this.cacheService,
-  });
+  WeatherRepository({required this.apiService, required this.cacheService});
 
-  /// Current Weather
-  Future<WeatherModel> getCurrentWeather(String city) async {
+  Future<WeatherResponse> getWeatherData(String city) async {
     try {
       final weather = await apiService.getCurrentWeather(city);
-
-      await cacheService.cacheWeather(weather);
-
-      return weather;
-    } on ApiException {
-      final cachedWeather = await cacheService.getCachedWeather();
-
-      if (cachedWeather != null) {
-        return cachedWeather;
-      }
-
-      rethrow;
-    }
-  }
-
-  /// Forecast
-  Future<List<ForecastModel>> getForecast(String city) async {
-    try {
       final forecast = await apiService.getForecast(city);
 
+      await cacheService.cacheWeather(weather);
       await cacheService.cacheForecast(forecast);
 
-      return forecast;
+      return WeatherResponse(
+        weather: weather,
+        forecast: forecast,
+        isFromCache: false,
+      );
     } on ApiException {
+      final cachedWeather = await cacheService.getCachedWeather();
       final cachedForecast = await cacheService.getCachedForecast();
 
-      if (cachedForecast.isNotEmpty) {
-        return cachedForecast;
+      if (cachedWeather != null && cachedForecast.isNotEmpty) {
+        return WeatherResponse(
+          weather: cachedWeather,
+          forecast: cachedForecast,
+          isFromCache: true,
+        );
       }
 
       rethrow;
     }
-  }
-
-  /// Refresh weather + forecast together
-  Future<(WeatherModel, List<ForecastModel>)> getWeatherData(
-      String city,
-      ) async {
-    final weather = await getCurrentWeather(city);
-    final forecast = await getForecast(city);
-
-    return (weather, forecast);
   }
 }

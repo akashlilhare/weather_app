@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/forcast_model.dart';
+import '../models/forecast_model.dart';
 import '../models/weather_model.dart';
 
 class CacheService {

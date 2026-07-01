@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import '../models/forcast_model.dart';
+import '../models/forecast_model.dart';
 import '../models/weather_model.dart';
 import '../utils/constants.dart';
 import 'api_exception.dart';
