@@ -3,6 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../enums/weather_status.dart';
 import '../providers/weather_provider.dart';
+import '../widgets/error_widget.dart';
+import '../widgets/loading_widget.dart';
+import '../widgets/search_bar.dart';
+import '../widgets/weather_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -26,10 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Weather'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Weather'), centerTitle: true),
       body: Consumer<WeatherProvider>(
         builder: (context, provider, child) {
           switch (provider.status) {
@@ -49,9 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    WeatherSearchBar(
-                      onSearch: provider.searchCity,
-                    ),
+                    WeatherSearchBar(onSearch: provider.searchCity),
 
                     const SizedBox(height: 20),
 
@@ -73,11 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 12),
 
                     // We'll replace this next
-                    const Center(
-                      child: Text(
-                        'Forecast Coming Soon',
-                      ),
-                    ),
+                    const Center(child: Text('Forecast Coming Soon')),
                   ],
                 ),
               );
