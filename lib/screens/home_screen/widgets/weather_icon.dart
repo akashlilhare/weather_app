@@ -9,8 +9,6 @@ class WeatherIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-
     return CachedNetworkImage(
       imageUrl: iconUrl,
       width: size,
@@ -21,7 +19,7 @@ class WeatherIcon extends StatelessWidget {
       errorWidget: (context, url, error) => SizedBox(
         width: size,
         height: size,
-        child: const Icon(Icons.cloud_off, size: 50),
+        child: Icon(Icons.cloud_off, size: size),
       ),
     );
   }

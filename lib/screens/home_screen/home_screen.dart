@@ -63,24 +63,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           Navigator.pushNamed(context, SearchScreen.routeName);
                         },
                       ),
-
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 10),
 
                       CurrentWeather(weather: provider.weather!),
-
-                      WeatherStats(weather: provider.weather!),
                       const SizedBox(height: 20),
 
-                      const Text(
-                        'Forecast',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      WeatherStats(weather: provider.weather!),
 
-                      const SizedBox(height: 12),
                       WeeklyForecast(forecasts: provider.forecast),
+
+                      const SizedBox(height: 30),
                     ],
                   ),
                 );

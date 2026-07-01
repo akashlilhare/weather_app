@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:weather_app/screens/home_screen/widgets/weather_icon.dart';
@@ -8,10 +6,7 @@ import '../../../app/app_colors.dart';
 import '../../../models/daily_forecast_model.dart';
 
 class WeeklyForecast extends StatelessWidget {
-  const WeeklyForecast({
-    super.key,
-    required this.forecasts,
-  });
+  const WeeklyForecast({super.key, required this.forecasts});
 
   final List<DailyForecastModel> forecasts;
 
@@ -25,26 +20,21 @@ class WeeklyForecast extends StatelessWidget {
         Text(
           'Next 5 Days',
           style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w500,
+            fontSize: 16,
           ),
         ),
 
         const SizedBox(height: 16),
 
-        ...forecasts.map(
-              (forecast) => _ForecastRow(
-            forecast: forecast,
-          ),
-        ),
+        ...forecasts.map((forecast) => _ForecastRow(forecast: forecast)),
       ],
     );
   }
 }
 
 class _ForecastRow extends StatelessWidget {
-  const _ForecastRow({
-    required this.forecast,
-  });
+  const _ForecastRow({required this.forecast});
 
   final DailyForecastModel forecast;
 
@@ -54,10 +44,7 @@ class _ForecastRow extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 14,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
@@ -68,14 +55,11 @@ class _ForecastRow extends StatelessWidget {
             width: 90,
             child: Text(
               DateFormat('EEEE').format(forecast.date),
-              style: theme.textTheme.titleMedium,
+              style: theme.textTheme.titleMedium?.copyWith(fontSize: 14),
             ),
           ),
 
-          WeatherIcon(
-            iconUrl: forecast.icon,
-            size: 42,
-          ),
+          Image.network(forecast.iconUrl, height: 40, width: 40),
 
           const Spacer(),
 

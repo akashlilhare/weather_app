@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/app_colors.dart';
 
@@ -21,63 +22,38 @@ class WeatherHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(
-          Icons.location_on_rounded,
-          color: AppColors.primary,
-        ),
+        SizedBox(width: 38),
+        Spacer(),
 
-        const SizedBox(width: 8),
-
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '$city, $country',
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              '$city, $country',
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w500,
+                fontSize: 18,
+                color: AppColors.textPrimary,
               ),
+            ),
 
-              const SizedBox(height: 4),
-
-              Text(
-                _formattedDate(),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            Text(
+              formatDate(),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+                fontSize: 14,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+        Spacer(),
 
-        IconButton(
-          onPressed: onSearch,
-          icon: const Icon(Icons.search_rounded),
-        ),
+        IconButton(onPressed: onSearch, icon: const Icon(Icons.search_rounded)),
       ],
     );
   }
 
-  String _formattedDate() {
-    final now = DateTime.now();
-
-    const months = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-
-    return '${months[now.month - 1]} ${now.day}, ${now.year}';
+  String formatDate() {
+    return DateFormat('MMMM d, yyyy').format(DateTime.now());
   }
 }

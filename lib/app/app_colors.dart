@@ -9,7 +9,7 @@ class AppColors {
 
   static const secondary = Color(0xFF60A5FA);
 
-  static const background = Color(0xFFF7F8FA);
+  static const background =   Color(0xfff5f3f3);
 
   static const card = Colors.white;
 

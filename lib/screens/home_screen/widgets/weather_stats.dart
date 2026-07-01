@@ -1,15 +1,10 @@
-
-
 import 'package:flutter/material.dart';
 
 import '../../../models/weather_model.dart';
 import 'stat_card.dart';
 
 class WeatherStats extends StatelessWidget {
-  const WeatherStats({
-    super.key,
-    required this.weather,
-  });
+  const WeatherStats({super.key, required this.weather});
 
   final WeatherModel weather;
 
@@ -21,7 +16,7 @@ class WeatherStats extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       crossAxisSpacing: 16,
       mainAxisSpacing: 16,
-      childAspectRatio: 1.45,
+      childAspectRatio: 2.2,
       children: [
         StatCard(
           title: "Wind",
@@ -36,12 +31,12 @@ class WeatherStats extends StatelessWidget {
         StatCard(
           title: "Feels Like",
           value: "${weather.feelsLike.round()}°",
-          icon: Icons.thermostat,
+          icon: Icons.thermostat_outlined,
         ),
         StatCard(
           title: "Humidity",
           value: "${weather.humidity}%",
-          icon: Icons.water_drop,
+          icon: Icons.water_drop_outlined,
         ),
       ],
     );

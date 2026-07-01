@@ -62,7 +62,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 textInputAction: TextInputAction.search,
                 decoration: const InputDecoration(
                   hintText: "Enter city name",
-                  prefixIcon: Icon(Icons.location_city),
+                  prefixIcon: Icon(Icons.location_pin),
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
