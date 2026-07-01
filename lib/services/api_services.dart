@@ -1,19 +1,19 @@
-
 import 'package:dio/dio.dart';
 
 import '../models/forcast_model.dart';
 import '../models/weather_model.dart';
 import '../utils/constants.dart';
+import 'api_exception.dart';
 
 class ApiService {
   ApiService()
-      : _dio = Dio(
-    BaseOptions(
-      baseUrl: AppConstants.baseUrl,
-      connectTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 15),
-    ),
-  );
+    : _dio = Dio(
+        BaseOptions(
+          baseUrl: AppConstants.baseUrl,
+          connectTimeout: const Duration(seconds: 15),
+          receiveTimeout: const Duration(seconds: 15),
+        ),
+      );
 
   final Dio _dio;
 
@@ -30,7 +30,10 @@ class ApiService {
 
       return WeatherModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw Exception(_getErrorMessage(e));
+      throw ApiException(
+        message: _getErrorMessage(e),
+        statusCode: e.response?.statusCode,
+      );
     }
   }
 
@@ -47,18 +50,22 @@ class ApiService {
 
       final list = response.data['list'] as List;
 
-      return list
-          .map((e) => ForecastModel.fromJson(e))
-          .toList();
+      return list.map((e) => ForecastModel.fromJson(e)).toList();
     } on DioException catch (e) {
-      throw Exception(_getErrorMessage(e));
+      throw ApiException(
+        message: _getErrorMessage(e),
+        statusCode: e.response?.statusCode,
+      );
     }
   }
 
   String _getErrorMessage(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
-        return 'Connection timeout';
+        return 'Connection timed out';
+
+      case DioExceptionType.sendTimeout:
+        return 'Request timed out';
 
       case DioExceptionType.receiveTimeout:
         return 'Server took too long to respond';
@@ -66,14 +73,34 @@ class ApiService {
       case DioExceptionType.connectionError:
         return 'No internet connection';
 
-      case DioExceptionType.badResponse:
-        if (e.response?.statusCode == 404) {
-          return 'City not found';
-        }
-        return 'Something went wrong';
+      case DioExceptionType.badCertificate:
+        return 'Certificate error';
 
-      default:
-        return 'Unexpected error occurred';
+      case DioExceptionType.badResponse:
+        switch (e.response?.statusCode) {
+          case 400:
+            return 'Bad request';
+
+          case 401:
+            return 'Unauthorized';
+
+          case 404:
+            return 'City not found';
+
+          case 500:
+            return 'Internal server error';
+
+          default:
+            return 'Server error';
+        }
+
+      case DioExceptionType.cancel:
+        return 'Request cancelled';
+
+      case DioExceptionType.unknown:
+        return 'Something went wrong';
+      case DioExceptionType.transformTimeout:
+        return 'Something went wrong';
     }
   }
 }
