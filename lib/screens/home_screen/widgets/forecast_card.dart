@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../models/forecast_model.dart';
+import '../../../models/forecast_model.dart';
 
 class ForecastCard extends StatelessWidget {
   final List<ForecastModel> forecast;
@@ -25,7 +25,7 @@ class ForecastCard extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: forecast.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
         itemBuilder: (context, index) {
           final item = forecast[index];
 

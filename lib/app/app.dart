@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:weather_app/screens/search_screen.dart';
+import 'package:weather_app/screens/search_screen/search_screen.dart';
 import 'package:weather_app/services/api_services.dart';
 
-import 'providers/weather_provider.dart';
-import 'repositories/weather_repository.dart';
-import 'screens/home_screen.dart';
-import 'services/cache_service.dart';
+import '../providers/weather_provider.dart';
+import '../repositories/weather_repository.dart';
+import '../screens/home_screen/home_screen.dart';
+import '../services/cache_service.dart';
 
 class WeatherApp extends StatelessWidget {
   const WeatherApp({super.key});

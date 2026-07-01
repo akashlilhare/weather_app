@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:weather_app/screens/search_screen.dart';
+import 'package:weather_app/screens/home_screen/widgets/forecast_card.dart';
+import 'package:weather_app/screens/home_screen/widgets/loading_widget.dart';
+import 'package:weather_app/screens/search_screen/search_screen.dart';
 
-import '../enums/weather_status.dart';
-import '../providers/weather_provider.dart';
-import '../widgets/error_widget.dart';
-import '../widgets/forecast_card.dart';
-import '../widgets/loading_widget.dart';
-import '../widgets/weather_card.dart';
+import '../../enums/weather_status.dart';
+import '../../providers/weather_provider.dart';
+import 'widgets/error_widget.dart';
+
+import 'widgets/weather_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
