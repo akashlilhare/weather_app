@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:weather_app/screens/home_screen/widgets/forecast_card.dart';
 import 'package:weather_app/screens/home_screen/widgets/loading_widget.dart';
+import 'package:weather_app/screens/home_screen/widgets/weather_header.dart';
 import 'package:weather_app/screens/search_screen/search_screen.dart';
 
 import '../../enums/weather_status.dart';
@@ -52,24 +53,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            provider.selectedCity,
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            Navigator.pushNamed(
-                              context,
-                              SearchScreen.routeName,
-                            );
-                          },
-                          icon: const Icon(Icons.search),
-                        ),
-                      ],
+                    WeatherHeader(
+                      city: provider.weather?.cityName ?? '',
+                      country: provider.weather?.country ?? '',
+                      onSearch: () {
+                        Navigator.pushNamed(
+                          context,
+                          SearchScreen.routeName,
+                        );
+                      },
                     ),
 
                     const SizedBox(height: 20),
