@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../enums/weather_status.dart';
 import '../providers/weather_provider.dart';
 import '../widgets/error_widget.dart';
+import '../widgets/forecast_card.dart';
 import '../widgets/loading_widget.dart';
 import '../widgets/search_bar.dart';
 import '../widgets/weather_card.dart';
@@ -71,8 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                     const SizedBox(height: 12),
 
-                    // We'll replace this next
-                    const Center(child: Text('Forecast Coming Soon')),
+                    ForecastCard(forecast: provider.forecast),
                   ],
                 ),
               );
