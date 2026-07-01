@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_app/screens/search_screen.dart';
 
 import '../enums/weather_status.dart';
 import '../providers/weather_provider.dart';
 import '../widgets/error_widget.dart';
 import '../widgets/forecast_card.dart';
 import '../widgets/loading_widget.dart';
-import '../widgets/search_bar.dart';
 import '../widgets/weather_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -51,7 +51,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    WeatherSearchBar(onSearch: provider.searchCity),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            provider.selectedCity,
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              SearchScreen.routeName,
+                            );
+                          },
+                          icon: const Icon(Icons.search),
+                        ),
+                      ],
+                    ),
 
                     const SizedBox(height: 20),
 

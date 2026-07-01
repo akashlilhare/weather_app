@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_app/screens/search_screen.dart';
 import 'package:weather_app/services/api_services.dart';
 
 import 'providers/weather_provider.dart';
@@ -23,7 +24,10 @@ class WeatherApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Weather App',
         theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
-        home: const HomeScreen(),
+        routes: {
+          HomeScreen.routeName: (_) => const HomeScreen(),
+          SearchScreen.routeName: (_) => const SearchScreen(),
+        },
       ),
     );
   }
