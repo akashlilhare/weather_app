@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 
 import '../models/forecast_model.dart';
@@ -27,7 +29,7 @@ class ApiService {
           'units': 'metric',
         },
       );
-
+      print(response.statusCode);
       return WeatherModel.fromJson(response.data);
     } on DioException catch (e) {
       throw ApiException(

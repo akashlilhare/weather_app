@@ -18,10 +18,13 @@ class WeatherProvider extends ChangeNotifier {
   String _errorMessage = '';
   bool _isFromCache = false;
   String _selectedCity = 'London';
+  String? _message;
 
   // Getters
 
   WeatherStatus get status => _status;
+
+  String? get message => _message;
 
   WeatherModel? get weather => _weather;
 
@@ -34,24 +37,47 @@ class WeatherProvider extends ChangeNotifier {
   String get selectedCity => _selectedCity;
 
   Future<void> loadWeather([String? city]) async {
-    _selectedCity = city ?? _selectedCity;
-
     _status = WeatherStatus.loading;
     _errorMessage = '';
+    _message = null;
 
     notifyListeners();
 
     try {
-      final response = await _repository.getWeatherData(_selectedCity);
+      final response = await _repository.getWeatherData(city ?? _selectedCity);
 
       _weather = response.weather;
       _forecast = response.forecast;
       _isFromCache = response.isFromCache;
 
+      _selectedCity = city ?? _selectedCity;
+
+      if (response.isFromCache) {
+        _message = 'No Internet found';
+      }
+
       _status = WeatherStatus.success;
     } on ApiException catch (e) {
-      _status = WeatherStatus.error;
-      _errorMessage = e.message;
+      // Invalid city
+      if (e.statusCode == 404) {
+        _message = 'City not found';
+
+        // Keep showing previous weather instead of an error page
+        if (_weather != null) {
+          _status = WeatherStatus.success;
+        } else {
+          _status = WeatherStatus.error;
+          _errorMessage = e.message;
+        }
+      } else if (e.statusCode == null) {
+        // No internet and no cache
+        _status = WeatherStatus.error;
+        _errorMessage = e.message;
+      } else {
+        // Other API errors
+        _status = WeatherStatus.error;
+        _errorMessage = e.message;
+      }
     } catch (_) {
       _status = WeatherStatus.error;
       _errorMessage = 'Something went wrong';
@@ -68,5 +94,9 @@ class WeatherProvider extends ChangeNotifier {
 
   Future<void> retry() async {
     await loadWeather(_selectedCity);
+  }
+
+  void clearMessage() {
+    _message = null;
   }
 }

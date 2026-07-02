@@ -1,4 +1,3 @@
-
 import '../models/daily_forecast_model.dart';
 import '../models/forecast_model.dart';
 import '../models/weather_response.dart';
@@ -27,26 +26,28 @@ class WeatherRepository {
         forecast: forecast,
         isFromCache: false,
       );
-    } on ApiException {
-
+    } on ApiException catch (e) {
       final cachedWeather = await cacheService.getCachedWeather();
       final cachedForecast = await cacheService.getCachedForecast();
 
-      if (cachedWeather != null && cachedForecast.isNotEmpty) {
-        return WeatherResponse(
-          weather: cachedWeather,
-          forecast: cachedForecast,
-          isFromCache: true,
-        );
+      if (e.statusCode == null) {
+        final cachedWeather = await cacheService.getCachedWeather();
+        final cachedForecast = await cacheService.getCachedForecast();
+
+        if (cachedWeather != null && cachedForecast.isNotEmpty) {
+          return WeatherResponse(
+            weather: cachedWeather,
+            forecast: cachedForecast,
+            isFromCache: true,
+          );
+        }
       }
 
       rethrow;
     }
   }
 
-  List<DailyForecastModel> _groupForecast(
-      List<ForecastModel> forecasts,
-      ) {
+  List<DailyForecastModel> _groupForecast(List<ForecastModel> forecasts) {
     final Map<String, List<ForecastModel>> grouped = {};
 
     for (final forecast in forecasts) {
@@ -94,7 +95,4 @@ class WeatherRepository {
 
     return dailyForecast.take(5).toList();
   }
-
-
-
 }

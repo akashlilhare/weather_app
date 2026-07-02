@@ -39,6 +39,15 @@ class _HomeScreenState extends State<HomeScreen> {
         bottom: false,
         child: Consumer<WeatherProvider>(
           builder: (context, provider, child) {
+            if (provider.message != null) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(provider.message!)));
+
+                provider.clearMessage();
+              });
+            }
             switch (provider.status) {
               case WeatherStatus.initial:
               case WeatherStatus.loading:

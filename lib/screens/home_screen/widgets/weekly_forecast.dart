@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:weather_app/screens/home_screen/widgets/weather_icon.dart';
 import '../../../app/app_colors.dart';
 import '../../../models/daily_forecast_model.dart';
 
@@ -57,7 +58,7 @@ class _ForecastRow extends StatelessWidget {
             ),
           ),
 
-          Image.network(forecast.iconUrl, height: 40, width: 40),
+          WeatherIcon(iconUrl:  forecast.iconUrl, size: 40),
 
           const Spacer(),
 
