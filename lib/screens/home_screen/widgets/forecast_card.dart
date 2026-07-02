@@ -1,24 +1,15 @@
-
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:weather_app/models/daily_forecast_model.dart';
-
-import '../../../models/forecast_model.dart';
 
 class ForecastCard extends StatelessWidget {
   final List<DailyForecastModel> forecast;
 
-  const ForecastCard({
-    super.key,
-    required this.forecast,
-  });
+  const ForecastCard({super.key, required this.forecast});
 
   @override
   Widget build(BuildContext context) {
     if (forecast.isEmpty) {
-      return const Center(
-        child: Text('No forecast available'),
-      );
+      return const Center(child: Text('No forecast available'));
     }
 
     return SizedBox(
@@ -40,13 +31,7 @@ class ForecastCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-
-
-                Image.network(
-                  item.iconUrl,
-                  width: 50,
-                  height: 50,
-                ),
+                Image.network(item.iconUrl, width: 50, height: 50),
 
                 Text(
                   '${item.maxTemp.round()}°C',
@@ -55,8 +40,6 @@ class ForecastCard extends StatelessWidget {
                     fontSize: 16,
                   ),
                 ),
-
-              
               ],
             ),
           );

@@ -1,17 +1,64 @@
-# weather_app
+# Weather App
 
-A new Flutter project.
+A Flutter weather application that displays the current weather and a 5-day forecast using the OpenWeather API.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Current weather
+- City search
+- 5-day forecast
+- Offline cache
+- Loading & error handling
+- Responsive UI
+- Provider state management
 
-A few resources to get you started if this is your first Flutter project:
+## API
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- OpenWeather Current Weather API
+- OpenWeather 5-Day Forecast API
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Tech Stack
+
+- Flutter
+- Provider
+- Dio
+- SharedPreferences
+- flutter_dotenv
+- cached_network_image
+
+## Setup
+
+```bash
+flutter pub get
+```
+
+Create a `.env` file:
+
+```env
+WEATHER_API_KEY=YOUR_API_KEY
+```
+
+Run:
+
+```bash
+flutter run
+```
+
+## Assumptions
+
+- Forecast is summarized into daily forecasts.
+- Only the last successful weather data is cached.
+
+
+
+## Screenshots
+
+| Home                               | Search                                |
+|------------------------------------|---------------------------------------|
+| ![Home](assets/screenshots/ss1.png) | ![Search](assets/screenshots/ss2.png) |
+
+
+## Limitations
+
+- 5-day forecast only (OpenWeather free API)
+- Single cached city

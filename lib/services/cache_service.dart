@@ -13,10 +13,7 @@ class CacheService {
   Future<void> cacheWeather(WeatherModel weather) async {
     final prefs = await SharedPreferences.getInstance();
 
-    await prefs.setString(
-      _weatherKey,
-      jsonEncode(weather.toJson()),
-    );
+    await prefs.setString(_weatherKey, jsonEncode(weather.toJson()));
   }
 
   /// Get cached current weather
@@ -27,25 +24,16 @@ class CacheService {
 
     if (json == null) return null;
 
-    return WeatherModel.fromCache(
-      jsonDecode(json),
-    );
+    return WeatherModel.fromCache(jsonDecode(json));
   }
 
   /// Cache 5-day forecast
-  Future<void> cacheForecast(
-      List<DailyForecastModel> forecast,
-      ) async {
+  Future<void> cacheForecast(List<DailyForecastModel> forecast) async {
     final prefs = await SharedPreferences.getInstance();
 
-    final data = forecast
-        .map((e) => e.toJson())
-        .toList();
+    final data = forecast.map((e) => e.toJson()).toList();
 
-    await prefs.setString(
-      _forecastKey,
-      jsonEncode(data),
-    );
+    await prefs.setString(_forecastKey, jsonEncode(data));
   }
 
   /// Get cached 5-day forecast
@@ -59,11 +47,7 @@ class CacheService {
     final List<dynamic> data = jsonDecode(json);
 
     return data
-        .map(
-          (e) => DailyForecastModel.fromJson(
-        e as Map<String, dynamic>,
-      ),
-    )
+        .map((e) => DailyForecastModel.fromJson(e as Map<String, dynamic>))
         .toList();
   }
 

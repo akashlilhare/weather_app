@@ -41,7 +41,7 @@ dependencies:
   flutter_dotenv: ^6.0.1
   cached_network_image: ^3.4.1
   intl: ^0.20.3
-  avatar_glow: ^3.0.1
+
 
 dev_dependencies:
   flutter_test:

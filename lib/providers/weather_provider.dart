@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../enums/weather_status.dart';
 import '../models/daily_forecast_model.dart';
-import '../models/forecast_model.dart';
 import '../models/weather_model.dart';
 import '../repositories/weather_repository.dart';
 import '../services/api_exception.dart';

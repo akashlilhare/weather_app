@@ -1,4 +1,3 @@
-import 'package:avatar_glow/avatar_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/screens/home_screen/widgets/weather_icon.dart';
 
@@ -26,12 +25,7 @@ class CurrentWeather extends StatelessWidget {
             gradient: RadialGradient(
               radius: .8,
               tileMode: TileMode.mirror,
-              colors: [
-
-                Colors.white,
-                Colors.amber.shade50,
-
-              ],
+              colors: [Colors.white, Colors.amber.shade50],
               stops: [0.1, 0.8],
             ),
           ),

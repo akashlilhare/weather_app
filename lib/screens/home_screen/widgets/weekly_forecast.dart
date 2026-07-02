@@ -58,7 +58,7 @@ class _ForecastRow extends StatelessWidget {
             ),
           ),
 
-          WeatherIcon(iconUrl:  forecast.iconUrl, size: 40),
+          WeatherIcon(iconUrl: forecast.iconUrl, size: 40),
 
           const Spacer(),
 

@@ -1,7 +1,1 @@
-
-enum WeatherStatus {
-  initial,
-  loading,
-  success,
-  error,
-}
+enum WeatherStatus { initial, loading, success, error }
