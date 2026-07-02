@@ -28,6 +28,7 @@ class WeatherRepository {
         isFromCache: false,
       );
     } on ApiException {
+
       final cachedWeather = await cacheService.getCachedWeather();
       final cachedForecast = await cacheService.getCachedForecast();
 
